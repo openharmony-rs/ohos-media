@@ -1,0 +1,20 @@
+[package]
+name = "ohos-media-common"
+description = "Shared error types and runtime symbol-loading helpers for the ohos-media kit wrappers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords = ["OpenHarmony", "HarmonyOS", "media"]
+categories = ["multimedia", "api-bindings"]
+
+[lints]
+workspace = true
+
+[dependencies]
+libloading.workspace = true
+
+# Only `Error::from_code` touches the sys error enum; gating the dependency
+# keeps the crate (and its host unit tests) linkable on non-OHOS hosts.
+[target.'cfg(target_env = "ohos")'.dependencies]
+ohos-media-sys.workspace = true

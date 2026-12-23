@@ -1,0 +1,32 @@
+[package]
+name = "ohos-mediakit"
+description = "Safe abstractions for the OpenHarmony Media Kit (AVPlayer playback)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords = ["OpenHarmony", "HarmonyOS", "media", "AVPlayer", "player"]
+categories = ["multimedia", "api-bindings"]
+
+[lints]
+workspace = true
+
+[dependencies]
+log.workspace = true
+ohos-media-common.workspace = true
+yuv.workspace = true
+
+# Native bindings only exist on OpenHarmony targets. Keeping them out of the
+# host dependency graph lets the pure conversion math (`convert.rs`) be unit
+# tested with `cargo test -p ohos-mediakit --lib` on any host: rustc honors
+# `#[link]` directives from dependency rlibs even when no symbol is used, so
+# module-level cfg alone would not stop the host link from failing.
+[target.'cfg(target_env = "ohos")'.dependencies]
+libc.workspace = true
+ohos-media-sys.workspace = true
+ohos-sys-opaque-types.workspace = true
+ohos-window-sys.workspace = true
+
+[features]
+# Row-parallel conversion via yuv's rayon backend (process-global pool).
+rayon = ["yuv/rayon"]

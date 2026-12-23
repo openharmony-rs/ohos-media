@@ -1,0 +1,61 @@
+[workspace]
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88.0"
+license = "Apache-2.0"
+
+[workspace.lints.rust]
+# OHOS targets are `linux` with `env = "ohos"`; teach check-cfg the env
+# value so host builds don't warn about the target gates.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_env, values("ohos"))'] }
+
+[workspace.dependencies]
+ohos-media-common = { version = "0.1.0", path = "crates/common" }
+ohos-mediakit = { version = "0.1.0", path = "crates/mediakit" }
+ohos-avcodeckit = { version = "0.1.0", path = "crates/avcodeckit" }
+libc = "0.2"
+libloading = "0.9.1"
+log = "0.4"
+ohos-media-sys = { version = "0.1.2", features = ["api-20"] }
+ohos-sys-opaque-types = "0.1.7"
+ohos-window-sys = { version = "0.1.7", features = ["api-13"] }
+yuv = "0.8.21"
+
+[package]
+name = "ohos-media"
+description = "Safe abstractions for OpenHarmony/HarmonyOS media (Media Kit, AVCodec Kit), wrapping ohos-media-sys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords = ["OpenHarmony", "HarmonyOS", "media", "AVPlayer", "player"]
+categories = ["multimedia", "api-bindings"]
+
+[lib]
+name = "ohos_media"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+ohos-mediakit = { workspace = true, optional = true }
+ohos-avcodeckit = { workspace = true, optional = true }
+
+[features]
+default = ["mediakit", "avcodeckit"]
+mediakit = ["dep:ohos-mediakit"]
+avcodeckit = ["dep:ohos-avcodeckit"]
+# Row-parallel YUV→RGB conversion (yuv's rayon backend).
+rayon = ["mediakit", "ohos-mediakit/rayon"]
+
+[package.metadata.docs.rs]
+targets = [
+    "aarch64-unknown-linux-ohos",
+    "armv7-unknown-linux-ohos",
+    "x86_64-unknown-linux-ohos",
+]
+all-features = true

@@ -1,0 +1,11 @@
+[package]
+name = "ohos-avcodeckit"
+description = "Safe abstractions for the OpenHarmony AVCodec Kit (codec capabilities and codecs)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords = ["OpenHarmony", "HarmonyOS", "media", "codec"]
+categories = ["multimedia", "api-bindings"]
+[lints]
+workspace = true
